@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tic-Tac-Toe</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; }
+    table { margin: 20px auto; border-collapse: collapse; }
+    td { width: 60px; height: 60px; font-size: 2em; border: 2px solid #333; cursor: pointer; text-align: center; }
+    #msg { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Tic-Tac-Toe Game</h2>
+  <table>
+    <tbody>
+      <tr><td onclick="play(0)"></td><td onclick="play(1)"></td><td onclick="play(2)"></td></tr>
+      <tr><td onclick="play(3)"></td><td onclick="play(4)"></td><td onclick="play(5)"></td></tr>
+      <tr><td onclick="play(6)"></td><td onclick="play(7)"></td><td onclick="play(8)"></td></tr>
+    </tbody>
+  </table>
+  <button onclick="reset()">Restart</button>
+  <div id="msg"></div>
+  <script>
+    let board = ["", "", "", "", "", "", "", "", ""];
+    let turn = "X";
+    let gameOver = false;
+    function play(idx) {
+      if (board[idx] === "" && !gameOver) {
+        board[idx] = turn;
+        document.querySelectorAll('td')[idx].textContent = turn;
+        if (checkWin()) {
+          document.getElementById('msg').textContent = turn + " wins!";
+          gameOver = true;
+        } else if (board.every(cell => cell)) {
+          document.getElementById('msg').textContent = "Draw!";
+          gameOver = true;
+        } else {
+          turn = turn === "X" ? "O" : "X";
+        }
+      }
+    }
+    function checkWin() {
+      const wins = [
+        [0,1,2],[3,4,5],[6,7,8], // rows
+        [0,3,6],[1,4,7],[2,5,8], // cols
+        [0,4,8],[2,4,6]          // diags
+      ];
+      return wins.some(line =>
+        line.every(i => board[i] === turn)
+      );
+    }
+    function reset() {
+      board = ["", "", "", "", "", "", "", "", ""];
+      turn = "X";
+      gameOver = false;
+      document.querySelectorAll('td').forEach(td => td.textContent = "");
+      document.getElementById('msg').textContent = "";
+    }
+  </script>
+</body>
+</html>
